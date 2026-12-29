@@ -1,5 +1,6 @@
 #!/bin/bash
 
+
 FILE=file.txt
 
 menu(){
