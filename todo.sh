@@ -6,7 +6,7 @@ menu(){
     cat << 'm'
     __...--~~~~~-._   _.-~~~~~--...__
   //               `V'               \\
- //                 |                 \\
+ //      To         |        Do       \\
 //__...--~~~~~~-._  |  _.-~~~~~~--...__\\
 //__.....----~~~~._\ | /_.~~~~----.....__\\
 ====================\\|//====================
@@ -31,7 +31,22 @@ case $1 in
     sed -i "${ligne}d" "$FILE"
     ;;
     --show)
-    cat -n $FILE
+    if [ ! -s $FILE ]; then
+        echo "le fichier est vide remplie le avec --add"
+
+    else
+        cat -n $FILE
+    fi
+    ;;
+    --for)
+        echo "todo list reset !"
+        read -r -p "Are you sure? tap yes if you are sure to erase the todo-list : " choice
+        case $choice in
+            yes|y|YES|Y)
+            > $FILE
+            ;;
+        esac
+    ;;
 esac
 case $* in
     --clear)
