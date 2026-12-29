@@ -13,26 +13,26 @@ menu(){
                   `---`
 
 m
-
-
 }
 
 menu
 case $1 in
     --add)
-    read -r -p "Entre ta todo de la journé : " todo
-
+    todo=$2
+    if [ -z "$todo" ]; then
+        read -r -p "Enter your todo for today : " todo
+    fi
     echo $todo >> $FILE
     cat -n "$FILE"
     ;;
     --sup)
     cat -n $FILE
-    read -r -p "Quelle ligne tu veux sup : " ligne
+    read -r -p "Which line do you want to delete : " ligne
     sed -i "${ligne}d" "$FILE"
     ;;
     --show)
     if [ ! -s $FILE ]; then
-        echo "le fichier est vide remplie le avec --add"
+        echo "the file is empty, fill it with --add"
 
     else
         cat -n $FILE
@@ -40,13 +40,23 @@ case $1 in
     ;;
     --for)
         echo "todo list reset !"
-        read -r -p "Are you sure? tap yes if you are sure to erase the todo-list : " choice
+        read -r -p "Are you sure? type yes if you are sure to erase the todo-list : " choice
         case $choice in
             yes|y|YES|Y)
             > $FILE
             ;;
         esac
-    ;;
+        ;;
+    --help)
+        echo "...."
+        ;;
+    --done)
+        cat -n $FILE
+        read -r -p "Enter the task you finish : " task
+        sed -i "${ligne}s/^/[x] /" "$FILE"
+        ;;
+
+
 esac
 case $* in
     --clear)
